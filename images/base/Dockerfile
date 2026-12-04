@@ -20,4 +20,9 @@ RUN git clone -q --depth 1 --filter=blob:none --sparse https://github.com/NousRe
 COPY profiles /opt/profiles
 COPY agent-setup lane trace-export /usr/local/bin/
 RUN chmod +x /usr/local/bin/agent-setup /usr/local/bin/lane /usr/local/bin/trace-export
+# Commit authorship: git reads these env vars for any user, before ~/.gitconfig, so commits made in a
+# plain container, a lane or a Boat box all count as kvnloo (ID-prefixed noreply, GitHub links it).
+# Boat injects the same values at runtime; override with -e for another author.
+ENV GIT_AUTHOR_NAME="Kevin Rajan" GIT_COMMITTER_NAME="Kevin Rajan" \
+    GIT_AUTHOR_EMAIL="7121943+kvnloo@users.noreply.github.com" GIT_COMMITTER_EMAIL="7121943+kvnloo@users.noreply.github.com"
 LABEL org.opencontainers.image.source=https://github.com/kvnloo/agent-images

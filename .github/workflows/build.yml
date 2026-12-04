@@ -19,6 +19,7 @@ jobs:
       - run: |
           docker build -t ghcr.io/kvnloo/agent-base:latest -t ghcr.io/kvnloo/agent-base:${GITHUB_SHA::7} images/base
           docker run --rm --entrypoint bash ghcr.io/kvnloo/agent-base:latest -c 'claude --version && hermes --version | head -1 && gh --version | head -1 && uv --version'
+          docker run --rm --entrypoint bash ghcr.io/kvnloo/agent-base:latest -c 'cd $(mktemp -d) && git init -q && git commit -q --allow-empty -m t && test "$(git log -1 --format=%an:%ae:%cn:%ce)" = "Kevin Rajan:7121943+kvnloo@users.noreply.github.com:Kevin Rajan:7121943+kvnloo@users.noreply.github.com" && echo "git identity baked in"'
       - name: trace-export smoke test (sessions in, credentials out)
         run: |
           docker run --rm -e FAKE_API_TOKEN=tok-abcdefghijklmnop0123 --entrypoint bash ghcr.io/kvnloo/agent-base:latest -c '
